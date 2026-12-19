@@ -1,0 +1,9 @@
+{
+  "name": "tour-asia",
+  "version": "1.0.0",
+  "description": "Tour Asia — Multilingual Asian travel & tourism website (future domain: tripadvisor2u.com)",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  }
+}
