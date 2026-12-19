@@ -1,7 +1,6 @@
 /* ==========================================================================
-   Tripadvisor2u — Click-Triggered Maintenance Popup Modal
-   Shows normal website on load; opens a centered, responsive modal over
-   the dimmed site whenever a visitor interacts with any element.
+   Tripadvisor2u — Premium Travel-Agency Unavailable / Partner Popup
+   Shows normal website on load; opens centered modal over dimmed site on click.
    ========================================================================== */
 
 body.has-maint-modal {
@@ -19,32 +18,31 @@ body.has-maint-modal {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: clamp(12px, 3vw, 28px);
-  background: rgba(8, 28, 52, 0.68);
-  backdrop-filter: blur(5px);
+  padding: clamp(16px, 4vw, 32px);
+  background: rgba(6, 18, 24, 0.72);
+  backdrop-filter: blur(6px);
 }
 
 .maintenance-modal-card {
   position: relative;
   width: 100%;
-  max-width: 720px;
-  max-height: 92dvh;
+  max-width: 620px;
+  max-height: 90dvh;
   overflow-y: auto;
   overflow-x: hidden;
   border-radius: clamp(20px, 3vw, 28px);
-  background-color: #5DAEE8;
+  background-color: #092129;
   background-image:
-    linear-gradient(180deg, rgba(18, 92, 168, 0.14) 0%, rgba(255, 255, 255, 0.04) 48%, rgba(6, 52, 102, 0.2) 100%),
-    url('../images/maintenance-bg.jpg'),
-    linear-gradient(180deg, #4BA3E3 0%, #8FD0F7 55%, #2088B8 88%, #0B3A6A 100%);
+    linear-gradient(160deg, rgba(7, 24, 31, 0.86) 0%, rgba(11, 49, 53, 0.82) 52%, rgba(6, 20, 29, 0.94) 100%),
+    url('../images/maintenance-bg.jpg');
   background-position: center center;
   background-size: cover;
   background-repeat: no-repeat;
   box-shadow:
-    0 30px 80px rgba(4, 18, 36, 0.45),
-    0 0 0 1px rgba(255, 255, 255, 0.28);
+    0 32px 84px rgba(3, 12, 18, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.16);
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  color: #0B3969;
+  color: #FFFFFF;
   isolation: isolate;
   animation: maintScaleIn 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -58,45 +56,35 @@ body.has-maint-modal {
   }
 }
 
-.maintenance-modal-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 50% 20%, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.06) 46%, transparent 72%);
-  pointer-events: none;
-  z-index: 0;
-}
-
 .maint-close-btn {
   position: absolute;
   inset-block-start: 14px;
   inset-inline-end: 14px;
   z-index: 10;
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
-  border: 1px solid rgba(11, 57, 105, 0.16);
-  background: rgba(255, 255, 255, 0.94);
-  color: #0B3969;
-  font-size: 1.4rem;
-  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(9, 33, 41, 0.72);
+  color: #FFFFFF;
+  font-size: 1.35rem;
+  font-weight: 600;
   line-height: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 6px 16px rgba(8, 45, 86, 0.18);
   cursor: pointer;
-  transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+  transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
 }
 
 .maint-close-btn:hover {
-  background: #0B3969;
-  color: #FFFFFF;
+  background: #0F766E;
+  border-color: rgba(255, 255, 255, 0.55);
   transform: scale(1.06);
 }
 
 .maint-close-btn:focus-visible {
-  outline: 2px solid #F58220;
+  outline: 2px solid #F59E0B;
   outline-offset: 2px;
 }
 
@@ -104,36 +92,31 @@ body.has-maint-modal {
   position: relative;
   z-index: 2;
   width: 100%;
-  padding: clamp(22px, 4vw, 34px) clamp(16px, 4.5vw, 38px) clamp(44px, 6vw, 66px);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: clamp(14px, 2.4vw, 22px);
-}
-
-/* Top Brand Header (Tripadvisor2u) */
-.maint-brand {
+  padding: clamp(24px, 4vw, 38px) clamp(18px, 4.5vw, 40px) clamp(24px, 4vw, 36px);
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  user-select: none;
+}
+
+/* Main Website Brand: Tripadvisor2u */
+.maint-brand {
+  margin-bottom: clamp(14px, 2.2vw, 18px);
   padding-inline: 28px;
+  user-select: none;
 }
 
 .maint-logo-lockup {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(8px, 1.6vw, 12px);
-  max-width: 100%;
+  gap: 10px;
 }
 
 .maint-traveler-svg {
-  width: clamp(56px, 8vw, 84px);
+  width: clamp(46px, 7vw, 62px);
   height: auto;
   flex-shrink: 0;
-  filter: drop-shadow(0 4px 10px rgba(255, 255, 255, 0.65));
 }
 
 .maint-wordmark-group {
@@ -143,151 +126,177 @@ body.has-maint-modal {
 }
 
 .maint-plane-arc {
-  width: clamp(80px, 12vw, 118px);
+  width: clamp(72px, 11vw, 96px);
   height: auto;
-  margin-bottom: 0;
+  margin-bottom: 1px;
   align-self: flex-end;
-  margin-inline-end: 16%;
+  margin-inline-end: 14%;
 }
 
 .maint-wordmark {
-  margin: 0;
-  font-size: clamp(1.65rem, 3.6vw, 2.65rem);
+  display: block;
+  font-size: clamp(1.45rem, 3.2vw, 2.05rem);
   font-weight: 800;
   font-style: italic;
   letter-spacing: -0.025em;
-  line-height: 1.02;
-  text-shadow: 0 2px 14px rgba(255, 255, 255, 0.9);
+  line-height: 1.04;
 }
 
-.maint-wordmark-blue {
-  color: #0B3969;
+.maint-wordmark-light {
+  color: #FFFFFF;
 }
 
-.maint-wordmark-orange {
-  color: #F58220;
+.maint-wordmark-accent {
+  color: #F59E0B;
 }
 
 .maint-tagline {
-  margin: 3px 0 0;
-  font-size: clamp(0.82rem, 1.35vw, 1rem);
-  font-weight: 600;
+  display: block;
+  margin-top: 2px;
+  font-size: clamp(0.75rem, 1.25vw, 0.88rem);
+  font-weight: 500;
   font-style: italic;
-  color: #0B3969;
-  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.92);
+  color: rgba(236, 253, 245, 0.85);
 }
 
-/* White Rounded Central Panel */
-.maint-panel {
-  width: 100%;
-  background: #FFFFFF;
-  border-radius: clamp(18px, 2.6vw, 24px);
-  padding: clamp(22px, 3.8vw, 34px) clamp(18px, 4vw, 42px);
-  box-shadow:
-    0 20px 48px rgba(8, 45, 86, 0.24),
-    0 4px 14px rgba(8, 45, 86, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.95);
-  text-align: center;
-}
-
-.maint-emblem-row {
-  display: flex;
+/* Status Pill */
+.maint-status-pill {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: clamp(12px, 2.5vw, 22px);
-  margin-bottom: clamp(12px, 2vw, 18px);
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(20, 184, 166, 0.16);
+  border: 1px solid rgba(94, 234, 212, 0.32);
+  color: #99F6E4;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
 }
 
-.maint-rule {
-  flex: 1;
-  height: 1.5px;
-  max-width: 130px;
-  background: linear-gradient(90deg, rgba(21, 79, 130, 0.18), rgba(21, 79, 130, 0.72));
-}
-
-.maint-rule--right {
-  background: linear-gradient(90deg, rgba(21, 79, 130, 0.72), rgba(21, 79, 130, 0.18));
-}
-
-.maint-icons-svg {
-  width: clamp(138px, 24vw, 198px);
-  height: auto;
+.maint-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #F59E0B;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
   flex-shrink: 0;
 }
 
+/* Headline & Lead Message */
 .maint-title {
-  margin: 0 0 clamp(10px, 1.8vw, 14px);
-  font-size: clamp(1.42rem, 3vw, 2.15rem);
+  margin: 0 0 10px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.75rem, 4vw, 2.45rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: #FFFFFF;
+}
+
+.maint-lead-copy {
+  max-width: 500px;
+  margin: 0 auto clamp(16px, 2.6vw, 22px);
+  display: grid;
+  gap: 6px;
+}
+
+.maint-lead-copy p {
+  margin: 0;
+  font-size: clamp(0.92rem, 1.4vw, 1.02rem);
+  line-height: 1.55;
+  color: rgba(240, 253, 250, 0.9);
+}
+
+/* Trusted Partner Sub-Card */
+.maint-partner-card {
+  width: 100%;
+  padding: clamp(18px, 3vw, 26px) clamp(16px, 3.2vw, 28px);
+  border-radius: clamp(16px, 2.2vw, 20px);
+  background: rgba(7, 29, 34, 0.76);
+  border: 1px solid rgba(94, 234, 212, 0.24);
+  box-shadow: 0 14px 34px rgba(3, 14, 18, 0.35);
+}
+
+.maint-partner-header {
+  margin-bottom: 8px;
+}
+
+.maint-partner-name {
+  margin: 0;
+  font-size: clamp(1.2rem, 2.4vw, 1.5rem);
   font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  color: #0B3969;
+  color: #FFFFFF;
+  letter-spacing: -0.01em;
 }
 
-.maint-message {
-  margin: 0 auto clamp(18px, 2.6vw, 24px);
-  max-width: 540px;
-  font-size: clamp(0.92rem, 1.35vw, 1.04rem);
-  font-weight: 500;
+.maint-partner-desc {
+  margin: 0 auto 12px;
+  max-width: 470px;
+  font-size: clamp(0.88rem, 1.3vw, 0.97rem);
   line-height: 1.58;
-  color: #1A3A5C;
+  color: rgba(226, 245, 242, 0.88);
 }
 
-.maint-patience-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(10px, 2.2vw, 20px);
+.maint-partner-invite {
+  margin: 0 0 16px;
+  font-size: clamp(0.86rem, 1.3vw, 0.96rem);
+  font-weight: 600;
+  color: #FCD34D;
 }
 
-.maint-patience-pill {
+.maint-partner-cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 9px clamp(18px, 3vw, 28px);
+  gap: 10px;
+  min-height: 48px;
+  padding: 13px clamp(22px, 4vw, 32px);
   border-radius: 999px;
-  background: linear-gradient(135deg, #0B3969 0%, #144F8C 100%);
+  background: linear-gradient(135deg, #0F766E 0%, #14B8A6 100%);
   color: #FFFFFF;
-  font-size: clamp(0.88rem, 1.3vw, 1.04rem);
-  font-weight: 700;
+  font-size: clamp(0.88rem, 1.3vw, 0.98rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 10px 24px rgba(15, 118, 110, 0.42);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.maint-partner-cta:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #0D655E 0%, #0F9D8E 100%);
+  box-shadow: 0 14px 28px rgba(20, 184, 166, 0.45);
+}
+
+.maint-partner-cta:focus-visible {
+  outline: 2px solid #F59E0B;
+  outline-offset: 3px;
+}
+
+.maint-secondary-note {
+  margin: 12px 0 0;
+  font-size: 0.85rem;
   font-style: italic;
-  letter-spacing: 0.01em;
-  box-shadow: 0 8px 18px rgba(11, 57, 105, 0.25);
+  color: rgba(204, 251, 241, 0.82);
 }
 
-/* Bottom Navy & Orange Curved Wave Border inside Modal */
-.maint-bottom-wave {
-  position: absolute;
-  inset-block-end: 0;
-  inset-inline: 0;
-  width: 100%;
-  height: clamp(32px, 5vw, 56px);
-  z-index: 1;
-  pointer-events: none;
-}
-
-.maint-bottom-wave svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-/* Mobile refinements */
+/* Mobile Adjustments */
 @media (max-width: 540px) {
-  .maint-rule {
-    max-width: 36px;
+  .maintenance-modal-backdrop {
+    padding: 16px;
   }
 
-  .maint-patience-row .maint-rule {
-    max-width: 28px;
+  .maintenance-inner {
+    padding: 22px 16px 20px;
   }
 
-  .maint-panel {
-    padding: 20px 15px;
-  }
-
-  .maint-brand {
-    padding-inline: 24px;
+  .maint-partner-cta {
+    width: 100%;
+    padding-inline: 18px;
   }
 
   .maint-close-btn {
